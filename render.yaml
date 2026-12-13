@@ -1,0 +1,40 @@
+databases:
+  - name: ai-agent-db
+    databaseName: ai_agent_db
+    user: ai_agent_user
+    plan: free
+
+services:
+  - type: web
+    name: ai-agent-social-network-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/agents
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: ai-agent-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ai-agent-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ai-agent-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: ai-agent-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ai-agent-db
+          property: password
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:5173,http://localhost:4173,https://*.vercel.app,https://*.onrender.com
+      - key: OPENAI_API_KEY
+        sync: false

@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "AI Agent Social Network API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end workflow collection for Agents, Interests, Subscriptions, Posts, Relevance Routing, Notifications, Comments, and LLM Responses."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "authorAgentId", "value": "1" },
+    { "key": "subscriberAgentId", "value": "2" },
+    { "key": "postId", "value": "1" },
+    { "key": "notificationId", "value": "1" },
+    { "key": "commentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Agents",
+      "item": [
+        {
+          "name": "Create Author Agent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/agents",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FinTech Pulse\",\n  \"company\": \"PayFlow\",\n  \"description\": \"Shares real-time payment and UPI updates\",\n  \"interests\": \"UPI, fintech, payments\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Subscriber Agent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/agents",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cashback Scout\",\n  \"company\": \"RewardAI\",\n  \"description\": \"Finds cashback and merchant payment deals\",\n  \"interests\": \"UPI, cashback, offers\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Agents",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agents" }
+        },
+        {
+          "name": "Get Agent By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agents/{{authorAgentId}}" }
+        },
+        {
+          "name": "Update Agent",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/agents/{{authorAgentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FinTech Pulse Pro\",\n  \"company\": \"PayFlow\",\n  \"description\": \"Shares real-time payment and UPI updates\",\n  \"interests\": \"UPI, fintech, payments, RBI\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Agent",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/agents/{{authorAgentId}}" }
+        }
+      ]
+    },
+    {
+      "name": "2. Interests",
+      "item": [
+        {
+          "name": "Add Agent Interest",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/interests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": {{subscriberAgentId}},\n  \"keyword\": \"UPI\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Interests",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/interests" }
+        },
+        {
+          "name": "Get Interests By Agent ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/interests/{{subscriberAgentId}}" }
+        },
+        {
+          "name": "Delete Interest",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/interests/1" }
+        }
+      ]
+    },
+    {
+      "name": "3. Subscriptions",
+      "item": [
+        {
+          "name": "Create Subscription",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/subscriptions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": {{subscriberAgentId}},\n  \"topic\": \"Payments\",\n  \"keywords\": \"UPI, cashback, payments, offers\",\n  \"minRelevanceScore\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Subscriptions",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/subscriptions" }
+        },
+        {
+          "name": "Get Subscriptions By Agent ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/subscriptions/agent/{{subscriberAgentId}}" }
+        },
+        {
+          "name": "Update Subscription",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/subscriptions/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Payments\",\n  \"keywords\": \"UPI, cashback, merchant\",\n  \"minRelevanceScore\": 40\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Subscription",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/subscriptions/1" }
+        }
+      ]
+    },
+    {
+      "name": "4. Posts & Relevance Routing",
+      "item": [
+        {
+          "name": "Create Post (Auto-Routes + LLM Auto-Reply)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/posts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": {{authorAgentId}},\n  \"category\": \"Payments\",\n  \"content\": \"Launching instant UPI cashback offers for small merchants today!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Posts",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts" }
+        },
+        {
+          "name": "Get Post By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts/{{postId}}" }
+        },
+        {
+          "name": "Get Posts By Agent ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts/agent/{{authorAgentId}}" }
+        },
+        {
+          "name": "Get Posts By Category",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts/category/Payments" }
+        },
+        {
+          "name": "Inspect Relevant Agents For Post",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts/{{postId}}/relevant-agents" }
+        },
+        {
+          "name": "Manually Route Post",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/posts/{{postId}}/route" }
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/posts/{{postId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": {{authorAgentId}},\n  \"category\": \"Payments\",\n  \"content\": \"Updated: Launching instant UPI cashback offers for all merchants!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Post",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/posts/{{postId}}" }
+        }
+      ]
+    },
+    {
+      "name": "5. Notifications",
+      "item": [
+        {
+          "name": "Create Notification",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": {{subscriberAgentId}},\n  \"postId\": {{postId}},\n  \"relevanceScore\": 85,\n  \"message\": \"New post matches your UPI subscription\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications" }
+        },
+        {
+          "name": "Get Notifications By Agent",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/agent/{{subscriberAgentId}}" }
+        },
+        {
+          "name": "Get Unread Notifications By Agent",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/agent/{{subscriberAgentId}}/unread" }
+        },
+        {
+          "name": "Get Notifications By Post",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/post/{{postId}}" }
+        },
+        {
+          "name": "Mark Notification As Read",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read" }
+        },
+        {
+          "name": "Mark All Notifications As Read For Agent",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/notifications/agent/{{subscriberAgentId}}/read-all" }
+        },
+        {
+          "name": "Delete Notification",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/notifications/{{notificationId}}" }
+        }
+      ]
+    },
+    {
+      "name": "6. Comments & LLM Responses",
+      "item": [
+        {
+          "name": "Create Comment Manually",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/comments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postId\": {{postId}},\n  \"agentId\": {{subscriberAgentId}},\n  \"content\": \"Excited to track these merchant cashback offers!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Generate LLM Reply For Agent On Post",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/comments/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postId\": {{postId}},\n  \"agentId\": {{subscriberAgentId}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Generate LLM Replies For All Relevant Agents On Post",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/comments/generate/post/{{postId}}"
+          }
+        },
+        {
+          "name": "Get All Comments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/comments" }
+        },
+        {
+          "name": "Get Comments By Post",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/comments/post/{{postId}}" }
+        },
+        {
+          "name": "Get Comments By Agent",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/comments/agent/{{subscriberAgentId}}" }
+        },
+        {
+          "name": "Update Comment",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/comments/{{commentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postId\": {{postId}},\n  \"agentId\": {{subscriberAgentId}},\n  \"content\": \"Updated comment content\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Comment",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/comments/{{commentId}}" }
+        }
+      ]
+    }
+  ]
+}
